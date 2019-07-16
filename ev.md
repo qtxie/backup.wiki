@@ -198,4 +198,16 @@ file-scheme: context [
         ;-- The g-iocp above is a global IOCP handle created by using iocp/create. 
         ;-- Each Red instance only has one IOCP handle.
     ]
+
+    copy: func [              ;-- copy action
+        port    [red-object!]
+        new     [red-value!]
+        part    [red-value!]
+        deep?   [logic!]
+        types   [red-value!]
+        return: [red-value!]
+    ][
+        thread/create :asyc-read as int-ptr! port
+    ]
+]
 ```
