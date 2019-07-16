@@ -1,6 +1,7 @@
 Use two loops: GUI event loop and IO event loop.
 
 GUI event loop is kind of special, e.g. has to be on the main thread. Which makes it hard to integrate with the IO event loop. 
+
 Also not like the IO event loop, it does not necessary to run at maximum speed. e.g. If your monitor's refresh rate is 30 FPS, the GUI event loop runs at the same rate is enough. Use higher rate just wastes CPU resource.
 
 The IO event loop can be easily plugged into the GUI event loop. We need to modify a bit of the code in view.
