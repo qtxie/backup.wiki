@@ -134,12 +134,13 @@ For devices which no direct support (GPIO, file, etc), we need to make them asyn
 file-scheme: context [
 
     file-data!: alias struct! [
-        iocp        [iocp-data! value]
-        port        [red-object! value]     ;-- red port! cell
+        iocp        [iocp-data! value]   ;-- should be a iocp-data struct
+        ;-- below is scheme specific data
+        port        [red-object! value]  ;-- red port! cell
         buffer      [byte-ptr!]
     ]
 
-    event-handler: func [       ;-- it will be called in iocp/wait
+    event-handler: func [                ;-- will be called in iocp/wait
         data        [iocp-data!]
         /local
             p       [red-object!]
