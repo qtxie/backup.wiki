@@ -10,7 +10,7 @@ Here is the prototype of the IO event loop:
 ```
 IO: context [
     do-events: func [
-        time    [integer!]  ;-- -1: wait until receive a event
+        time    [integer!]  ;-- time in ms, -1: wait until receive a event
     ][
         forever [
             iocp/wait iocp-port time
