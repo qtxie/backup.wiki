@@ -194,6 +194,7 @@ file-scheme: context [
         simple-io/read-data handle data/buffer size
 
         ;-- post a completion event
+        data/iocp/event: IO_EVT_READ
         iocp/post g-iocp as int-ptr! data
 
         ;-- The g-iocp above is a global IOCP handle created by using iocp/create. 
