@@ -1,11 +1,11 @@
 # X86
 
-## Load
+## LOAD
 ```
 MOV (from memory)			; any memory order
 ```
 
-## Store
+## STORE
 ```
 MOV (into memory)			; memory_order_relaxed, memory_order_release 
 MOV (into memory), MFENCE		; other memory orders
@@ -16,7 +16,7 @@ MOV (into memory), MFENCE		; other memory orders
 LOCK CMPXCHG				; any memory order
 ```
 
-## Sub
+## SUB
 1. If not use the return value
 ```
 ; system/atomic/sub ptr value
@@ -40,16 +40,19 @@ LOCK SUB ptr, value			; any memory order
   mov eax, -123
   lock xadd ptr, eax
   sub eax, 123
+
+  the new value is in eax.
 ```
-## Add
+## ADD
 1. If not use the return value
 ```
 LOCK ADD ptr, value			; any memory order
 ```
 2. If use the return value
+
 `Refer to the Sub instruction.`
 
-## Xor
+## XOR
 1. If not use the return value
 ```
 ; system/atomic/xor ptr value
@@ -70,7 +73,7 @@ LOCK XOR ptr, value			; any memory order
   the old value is in edx.
   ```
   ```
-; ret: system/atomic/xor ptr value
+; ret: system/atomic/xor ptr 321
 
   mov eax, DWORD PTR a
 .L4:
@@ -80,5 +83,10 @@ LOCK XOR ptr, value			; any memory order
   lock cmpxchg DWORD PTR a, ecx
   jne .L4
 
-  the old value is in edx.
+  the new value is in edx.
   ```
+
+## AND
+`Refer to the Sub instruction.`
+## OR
+`Refer to the Sub instruction.`
