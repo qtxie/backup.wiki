@@ -87,6 +87,6 @@ LOCK XOR ptr, value			; any memory order
   ```
 
 ## AND
-`Refer to the Sub instruction.`
+`Refer to the XOR instruction.`
 ## OR
-`Refer to the Sub instruction.`
+`Refer to the XOR instruction.`
