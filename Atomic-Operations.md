@@ -1,17 +1,17 @@
 # X86
 
-## atomic load
+## Load
 ```
 MOV (from memory)			; any memory order
 ```
 
-## atomic store
+## Store
 ```
 MOV (into memory)			; memory_order_relaxed, memory_order_release 
 MOV (into memory), MFENCE		; other memory orders
 ```
 
-## compare and exchange
+## Compare and Exchange
 ```
 LOCK CMPXCHG				; any memory order
 ```
@@ -49,7 +49,7 @@ LOCK ADD ptr, value			; any memory order
 2. If use the return value
 `Refer to the Sub instruction.`
 
-## xor
+## Xor
 1. If not use the return value
 ```
 ; system/atomic/xor ptr value
